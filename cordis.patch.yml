@@ -1,0 +1,12 @@
+# Mounted by `dsh plugin add`, or by hand in a profile's cordis.yml:
+#
+#   - id: http-method-normalizer
+#     plugin: '@argszero/dsh-http-method-normalizer'
+#
+# Mount it after the `http` plugin. Both this plugin and the vendored http
+# plugin's `file:` / `data:` handlers register on the `http/fetch` waterfall
+# with `{ prepend: true }`, and cordis unshifts a prepended listener, so the
+# listener registered later runs first. Mounted before `http`, this plugin
+# would sit behind those handlers and never see the request.
+- id: http-method-normalizer
+  plugin: '@argszero/dsh-http-method-normalizer'
